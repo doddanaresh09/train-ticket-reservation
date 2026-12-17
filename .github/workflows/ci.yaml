@@ -30,7 +30,18 @@ jobs:
                   -T target/TrainBook-1.0.0-SNAPSHOT.war \
                   "http://${{ secrets.TOMCAT_HOST }}:8080/manager/text/deploy?path=/TrainBook&update=true"
 
-                 
+        - name: Build and SonarQube Analysis
+          env:
+           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
+
+          run: |
+           mvn clean verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+           -Dsonar.projectKey=train \
+           -Dsonar.projectName=TrainBook \
+           -Dsonar.host.url="$SONAR_HOST_URL" \
+           -Dsonar.token="$SONAR_TOKEN"
+           
          
            
               
